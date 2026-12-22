@@ -1,15 +1,67 @@
 <!doctype html>
 <html lang="en-ZA">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kabelo’s Tasty Bakery | Centurion</title>
-    <meta name="description" content="Custom celebration cakes, cupcakes, scones and homemade treats from Kabelo’s Tasty Bakery in Centurion, South Africa. Enquire via WhatsApp." />
-    <meta property="og:title" content="Kabelo’s Tasty Bakery | Centurion" />
-    <meta property="og:description" content="Custom celebration cakes, cupcakes, scones and homemade treats from Kabelo’s Tasty Bakery in Centurion, South Africa. Enquire via WhatsApp." />
-    <link rel="icon" type="image/png" href="/bakery/favicon.png" />
-    <script type="module" src="/assets/index-BRXFOJo4.js"></script>
-    <link rel="stylesheet" href="/assets/index-DWGArv2X.css" />
+    <meta name="description" content="Custom celebration cakes, cupcakes, scones and homemade treats from Kabelo’s Tasty Bakery in Centurion, South Africa. Enquire via WhatsApp.">
+    <meta property="og:title" content="Kabelo’s Tasty Bakery | Centurion">
+    <meta property="og:description" content="Custom celebration cakes, cupcakes, scones and homemade treats from Kabelo’s Tasty Bakery in Centurion, South Africa. Enquire via WhatsApp.">
+    <link rel="icon" type="image/png" href="/assets/photos-v1/favicon.png">
+    <script>
+      // Start the first photos alongside the app bundle. Match the <picture> sources in images.ts.
+      (() => {
+        function preload(name, widths, sizes, priority) {
+          const link = document.createElement("link");
+          link.rel = "preload";
+          link.as = "image";
+          link.type = "image/avif";
+          link.fetchPriority = priority;
+          link.imageSizes = sizes;
+          link.imageSrcset = widths
+            .map((width) => `/assets/photos-v2/${name}-${width}.avif ${width}w`)
+            .join(", ");
+          document.head.append(link);
+        }
+        const home = !location.hash || location.hash === "#home";
+        if (home) {
+          preload(
+            "cake",
+            [400, 560, 889],
+            "(max-width: 660px) 67vw, (max-width: 900px) 35vw, 32.35vw",
+            "high",
+          );
+        }
+        if (home || location.hash === "#bakes") {
+          preload(
+            "cake-product",
+            [400, 640, 900],
+            "(max-width: 740px) min(66vw, 358px), min(34vw, 600px)",
+            home ? "low" : "high",
+          );
+        }
+        if (home || location.hash === "#about") {
+          preload(
+            "piping",
+            [400, 640, 1024],
+            "(max-width: 740px) 73vw, (max-width: 900px) 41vw, min(37vw, 656px)",
+            home ? "low" : "high",
+          );
+        }
+        if (location.hash === "#gallery") {
+          for (const id of ["060", "146", "074", "124"]) {
+            preload(
+              `gallery-${id}`,
+              [336, 462],
+              "(max-width: 740px) 40vw, (max-width: 1060px) 27vw, min(20vw, 368px)",
+              "auto",
+            );
+          }
+        }
+      })();
+    </script>
+    <script type="module" src="/assets/index-qqRiGjqc.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dp8947AY.css">
   </head>
   <body>
     <div id="root"></div>
